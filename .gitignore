@@ -1,0 +1,11 @@
+.DS_Store
+node_modules
+build
+AGENTS.md
+coverage
+CLAUDE.md
+*.log
+__pycache__
+venv
+.claude
+dist
