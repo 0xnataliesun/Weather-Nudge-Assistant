@@ -1,6 +1,7 @@
 import json
 from typing import Any
 from .nudge_rules import NudgeEngine, WeatherSnapshot
+from .formatters import to_markdown
 
 
 def parse_weather(obj: Any) -> WeatherSnapshot:
@@ -34,10 +35,9 @@ def main() -> None:
     engine = NudgeEngine()
     nudges = engine.generate(wx)
 
-    for n in nudges:
-        print(f"[{n.tag}] {n.message} (p{n.priority})")
+    md = to_markdown(nudges)
+    print(md, end="")
 
 
 if __name__ == "__main__":
     main()
-
